@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>wechatdesk</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-inner">
+      <div class="brand-wrap">
+        <div class="logo" aria-hidden="true">微</div>
+        <div>
+          <div class="brand">wechatdesk</div>
+          <div class="brand-sub">免费客服助手 · 自备模型</div>
+        </div>
+      </div>
+      <div class="bar-right">
+        <div class="contact">联系方式：qq1321752707</div>
+        <button id="btnReception" type="button" class="go">
+          <i class="dot" aria-hidden="true"></i>
+          <span class="btn-label">开始接待</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page">
+    <div class="top-grid">
+      <section class="panel watch-panel">
+        <header class="panel-hd">
+          <div>
+            <h1>监听会话</h1>
+            <p>加入后才会自动接待 · 已启用 <b id="watchCount">0</b></p>
+          </div>
+        </header>
+        <div class="search">
+          <input id="sessionQuery" type="search" placeholder="搜索群名或好友" autocomplete="off" />
+          <button id="btnSearch" type="button" class="sec">搜索</button>
+        </div>
+        <ul id="searchHits" class="rows hits"></ul>
+        <ul id="watchList" class="rows"></ul>
+      </section>
+
+      <section class="panel model-panel">
+        <header class="panel-hd">
+          <div>
+            <h2>回复模型</h2>
+            <p>填写你自己的 API Key，费用由模型厂商收取</p>
+          </div>
+        </header>
+        <div id="byokBox" class="byok">
+          <label>供应商<select id="provider"></select></label>
+            <label>API Key<input id="apiKey" type="text" placeholder="" autocomplete="off" spellcheck="false" /></label>
+          <label>模型<input id="model" type="text" /></label>
+          <details>
+            <summary>Base URL</summary>
+            <input id="baseUrl" type="text" />
+          </details>
+        </div>
+        <button id="btnSaveAi" type="button" class="sec full">保存设置</button>
+      </section>
+    </div>
+
+    <section class="panel knowledge-panel">
+      <header class="panel-hd knowledge-hd">
+        <div>
+          <h2>知识库</h2>
+          <p>业务规则、常见问题，自动回复会优先按这里回答</p>
+        </div>
+        <button id="btnSaveKnowledge" type="button" class="sec">保存知识库</button>
+      </header>
+      <textarea id="knowledge" placeholder="粘贴业务说明和常见问题，供自动回复引用"></textarea>
+    </section>
+
+    <section class="log-panel">
+      <div class="log-hd">运行日志</div>
+      <pre id="logBox" class="log"></pre>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
